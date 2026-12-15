@@ -1,0 +1,1 @@
+-- Schéma Supabase utilisé par l'appli (voir README)
