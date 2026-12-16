@@ -38,3 +38,38 @@ alter table public.poker_tables replica identity full;
 do $$ begin
   alter publication supabase_realtime add table public.poker_tables;
 exception when duplicate_object then null; end $$;
+
+-- Ligue entre amis
+create table if not exists public.poker_leagues (
+  code text primary key check (code ~ '^[A-Z0-9]{5}$'),
+  name text not null check (char_length(name) between 1 and 40),
+  sessions jsonb not null default '[]'::jsonb,
+  created_at timestamptz not null default now(),
+  updated_at timestamptz not null default now()
+);
+alter table public.poker_leagues enable row level security;
+drop policy if exists "league read" on public.poker_leagues;
+create policy "league read" on public.poker_leagues for select to anon, authenticated using (true);
+create or replace function public.poker_league_create(p_code text, p_name text)
+returns void language plpgsql security definer set search_path = public as $$
+begin
+  insert into poker_leagues(code, name) values (upper(p_code), left(p_name, 40));
+exception when unique_violation then raise exception 'exists';
+end $$;
+create or replace function public.poker_league_add(p_code text, p_session jsonb)
+returns void language plpgsql security definer set search_path = public as $$
+declare cur jsonb;
+begin
+  if octet_length(p_session::text) > 20000 then raise exception 'too large'; end if;
+  select sessions into cur from poker_leagues where code = upper(p_code) for update;
+  if cur is null then raise exception 'not found'; end if;
+  if jsonb_array_length(cur) >= 500 then raise exception 'league full'; end if;
+  if exists (select 1 from jsonb_array_elements(cur) e where e->>'table' = p_session->>'table') then
+    raise exception 'already';
+  end if;
+  update poker_leagues set sessions = cur || jsonb_build_array(p_session), updated_at = now() where code = upper(p_code);
+end $$;
+revoke all on function public.poker_league_create(text, text) from public;
+revoke all on function public.poker_league_add(text, jsonb) from public;
+grant execute on function public.poker_league_create(text, text) to anon, authenticated;
+grant execute on function public.poker_league_add(text, jsonb) to anon, authenticated;
