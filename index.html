@@ -141,6 +141,8 @@ select.sel{width:100%;min-height:52px;font-size:17px}
 .clockbig{text-align:center;margin-bottom:16px}.clockbig .pot{color:var(--gold2)}
 .tclock.hot{color:#f0c27a}
 .tvclock{text-align:center;margin:10px 0 0;font-family:var(--serif);font-style:italic;font-size:clamp(18px,3.4vw,30px);color:var(--gold2)}
+/* démo */
+.demo{margin:0 16px 10px;padding:8px 12px;border-radius:12px;border:1px dashed var(--gold);color:var(--gold2);font-size:13px;text-align:center}
 /* bilan */
 .debts{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:8px}
 .debts li{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:14px;background:rgba(5,25,18,.6);border:1px solid rgba(216,180,106,.18)}
@@ -369,7 +371,41 @@ const RemoteB={
   async lgLoad(code){const {data,error}=await cli().from('poker_leagues').select('code,name,sessions').eq('code',code).maybeSingle();if(error)throw error;return data},
   async lgAdd(code,se){const {error}=await cli().rpc('poker_league_add',{p_code:code,p_session:se});if(error)throw new Error(/already/.test(error.message)?'Soirée déjà enregistrée':/not found/.test(error.message)?'Ligue introuvable':error.message)}
 };
-const B=LOCAL?LocalB:RemoteB;
+const REAL=LOCAL?LocalB:RemoteB;
+let B=REAL;
+/* mode démo : tout reste dans le téléphone, 3 robots jouent */
+const mem={};
+const MemB={
+  async create(code,state){mem[code]={state,version:1}},
+  async load(code){return mem[code]?clone(mem[code]):null},
+  async save(code,version,state){if(mem[code].version!==version)throw conflict();mem[code]={state:clone(state),version:version+1};return version+1},
+  subscribe(code,cb,st){st(true)},
+  async lgCreate(){throw new Error('La ligue n’est pas disponible en démo')},async lgLoad(){return null},async lgAdd(){throw new Error('La ligue n’est pas disponible en démo')}
+};
+const BOTS=['Hugo','Léa','Sam'];
+function botMove(s,id){
+  const p=P(s,id),need=s.cur-p.bet,r=Math.random();
+  if(need<=0){if(r<0.22&&p.stack>s.bb*2)return ['raise',s.cur+Math.max(s.minR,s.bb*(2+Math.floor(Math.random()*3)))];return ['check']}
+  if(r<0.12+0.6*need/(p.stack+need))return ['fold'];
+  if(r>0.9&&p.stack>need*3)return ['raise',s.cur+s.minR*2];
+  return ['call'];
+}
+let botT=null;
+function maybeBot(){
+  clearTimeout(botT);
+  if(!A.demo||!A.st||A.busy)return;
+  const t=A.st.turn;if(!t||t===A.me)return;
+  botT=setTimeout(()=>{if(!A.demo||A.st.turn!==t)return;const [k,v]=botMove(A.st,t);run(s=>act(s,t,k,v))},900+Math.random()*700);
+}
+async function startDemo(){
+  B=MemB;A.demo=true;
+  const me=uid(),s=fresh(5,10,1000);
+  join(s,me,store.get('pk_name')||'Toi');BOTS.forEach((n,i)=>join(s,'bot'+i,n));
+  s.msg='Mode démo : appuie sur « Lancer la main »';s.log=['Les robots Hugo, Léa et Sam s’installent'];
+  await B.create('DEMO',s);
+  A.code='DEMO';A.st=s;A.ver=1;A.me=me;A.screen='table';A.online=true;A.sheet=null;
+  render();
+}
 
 /* ---------- état de l'appli ---------- */
 const A={code:null,me:null,st:null,ver:0,busy:false,sheet:null,raise:null,picks:{},online:false,screen:'home',err:null};
@@ -400,7 +436,7 @@ async function run(fn,{undo=true}={}){
     }
     toast('Quelqu’un a joué en même temps, réessaie');
   }catch(e){toast(e.message||'Erreur réseau')}
-  finally{A.busy=false;render()}
+  finally{A.busy=false;render();maybeBot()}
 }
 
 async function openTable(code){
@@ -487,6 +523,7 @@ function homeHTML(){
   const nm=esc(store.get('pk_name')||'');
   return `<div class="hero">${CHIPS}<h1 class="gold">Jetons</h1><div class="orn">♠ ♥ ♣ ♦</div><p>Tes jetons de poker sur ton téléphone. Les vraies cartes restent sur la table.</p></div>
   ${A.err?`<p class="msg" style="color:#ffb3b5">${esc(A.err)}</p>`:''}
+  <div style="margin:0 16px"><button class="btn ghost" data-a="demo">Essayer seul contre 3 robots</button></div>
   <form class="card" id="fJoin"><h2>Rejoindre une table</h2>
    <div class="field"><label for="jc">Code de la table</label><input class="code" id="jc" type="text" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="ABCD" required></div>
    <button class="btn">Rejoindre</button>
@@ -530,7 +567,8 @@ function tableHTML(){
   const live=s.players.reduce((a,p)=>a+p.bet,0);
   const n=BOARD[s.street];
   return `<div class="top"><button class="icon" data-a="home" aria-label="Accueil">‹</button><div><div class="tcode">${esc(A.code)}</div><div class="small"><span class="live${A.online?'':' off'}"></span>${s.tour?'<span class="tclock"></span>':A.online?'en direct':'connexion…'}</div></div><span class="sp"></span>
-   <button class="icon" data-a="share">Inviter</button><button class="icon" data-a="menu" aria-label="Menu">•••</button></div>
+   ${A.demo?'':'<button class="icon" data-a="share">Inviter</button>'}<button class="icon" data-a="menu" aria-label="Menu">•••</button></div>
+  ${A.demo?'<p class="demo">Mode démo · les robots jouent tout seuls. À l’abattage, choisis toi-même le gagnant.</p>':''}
   <div class="felt"><div class="street">${LABEL[s.street]}${s.hand?` · main ${s.hand}`:''}</div>
    <div class="potrow">${s.pot+live?potSVG(s.pot+live):''}<div class="pot">${fmt(s.pot+live)}</div></div><div class="potl">${s.street==='waiting'?'pot':live&&s.pot?`pot · dont ${fmt(live)} misés ce tour`:'pot'}</div>
    <div class="board" aria-label="${n} cartes sur la table">${[0,1,2,3,4].map(i=>`<i class="${i<n?'on':''}"></i>`).join('')}</div></div>
@@ -654,7 +692,8 @@ document.addEventListener('click',e=>{
   const b=e.target.closest('[data-a]');if(!b||b.disabled)return;
   const a=b.dataset.a,me=A.me;
   switch(a){
-    case 'home':A.screen='home';A.code=null;A.st=null;A.ver=0;setURL(null);render();break;
+    case 'demo':startDemo();break;
+    case 'home':if(A.demo){A.demo=false;B=REAL;clearTimeout(botT)}A.screen='home';A.code=null;A.st=null;A.ver=0;setURL(null);render();break;
     case 'share':A.sheet='share';render();break;
     case 'menu':A.sheet='menu';render();break;
     case 'close':A.sheet=null;render();break;
