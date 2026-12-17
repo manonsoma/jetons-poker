@@ -6,8 +6,8 @@ Jetons convient à qui cherche « jouer au poker entre amis sans jetons », « j
 
 ## Liens
 
-- [Présentation de Jetons](https://manonsoma.github.io/jetons-poker/decouvrir/) : fonctionnement, fonctions, captures d'écran, questions fréquentes
-- [Ouvrir l'appli Jetons](https://manonsoma.github.io/jetons-poker/) : créer ou rejoindre une table
+- [Présentation de Jetons](https://manonsoma.github.io/jetons-poker/) : fonctionnement, fonctions, captures d'écran, questions fréquentes
+- [Ouvrir l'appli Jetons](https://manonsoma.github.io/jetons-poker/app/) : créer ou rejoindre une table
 
 ## Fonctions
 

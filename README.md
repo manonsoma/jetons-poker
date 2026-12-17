@@ -9,5 +9,5 @@ Jetons de poker virtuels pour jouer entre amis : chacun ouvre le site sur son t�
 
 ## Site vitrine
 
-- `decouvrir/` : page de présentation (SEO, données structurées schema.org, FAQ), en ligne sur https://manonsoma.github.io/jetons-poker/decouvrir/
+- `index.html` (racine) + `img/` : page de présentation (SEO, schema.org, FAQ), en ligne sur https://manonsoma.github.io/jetons-poker/ ; les anciens liens de table (`?t=…`, `?vue=…`, `?local=1`) sont renvoyés vers `app/`.
 - `sitemap.xml`, `robots.txt`, `llms.txt` (résumé pour les assistants IA) à la racine.
