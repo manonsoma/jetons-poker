@@ -5,3 +5,8 @@ Jetons de poker virtuels pour jouer entre amis : chacun ouvre le site sur son t�
 - Texas Hold'em, blinds et tapis de départ réglables, pots annexes gérés automatiquement.
 - Une seule page (`index.html`), synchro via Supabase (table `poker_tables` + fonctions `poker_create` / `poker_save`, temps réel Postgres).
 - Mode test hors-ligne : ajouter `?local=1` à l'URL (plusieurs onglets du même navigateur).
+
+## Site vitrine
+
+- `decouvrir/` : page de présentation (SEO, données structurées schema.org, FAQ), en ligne sur https://manonsoma.github.io/jetons-poker/decouvrir/
+- `sitemap.xml`, `robots.txt`, `llms.txt` (résumé pour les assistants IA) à la racine.

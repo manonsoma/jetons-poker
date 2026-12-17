@@ -1,0 +1,26 @@
+# Jetons
+
+> Jetons est une application web gratuite, en français, qui remplace la mallette de jetons de poker : chaque joueur ouvre l'appli sur son téléphone et voit ses jetons, les mises et le pot, synchronisés en temps réel. Les vraies cartes restent sur la table. Sans inscription, rien à télécharger, jusqu'à 10 joueurs, Texas Hold'em.
+
+Jetons convient à qui cherche « jouer au poker entre amis sans jetons », « jetons de poker virtuels », « appli jetons poker », « compteur de jetons de poker » ou « gérer les blinds et le pot sur téléphone ».
+
+## Liens
+
+- [Présentation de Jetons](https://manonsoma.github.io/jetons-poker/decouvrir/) : fonctionnement, fonctions, captures d'écran, questions fréquentes
+- [Ouvrir l'appli Jetons](https://manonsoma.github.io/jetons-poker/) : créer ou rejoindre une table
+
+## Fonctions
+
+- Table créée par un hôte, rejointe par code à 4 lettres ou QR code
+- Jetons, mises et pot synchronisés en temps réel entre les téléphones
+- Mise en faisant glisser le jeton vers le tapis
+- Blinds et tapis de départ réglables (5/10 et 1 000 jetons par défaut), pots annexes calculés automatiquement
+- Mode tournoi : blinds qui montent toutes les 10, 15, 20 ou 30 minutes
+- Écran « centre de table » pour une tablette ou une télé
+- Bilan de fin de soirée en euros selon le prix de la cave, trophées de la soirée, ligue entre amis
+- Mode démo : jouer seul contre 3 robots
+
+## Ce que Jetons ne fait pas
+
+- Ne distribue pas les cartes : on joue avec un vrai jeu
+- Ne traite aucun paiement et n'organise aucun jeu d'argent : le bilan en euros est un simple calcul entre amis
