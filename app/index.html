@@ -226,7 +226,7 @@ function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');c
 
 /* ---------- moteur de jeu (Texas Hold'em, jetons uniquement) ---------- */
 const STREETS=['preflop','flop','turn','river'];
-const LABEL={waiting:'Prêts pour la suite',preflop:'Début de la main',flop:'3 cartes au milieu',turn:'4e carte',river:'Dernière carte',showdown:'Qui a gagné ?'};
+const LABEL={waiting:'Entre deux mains',preflop:'Pré-flop',flop:'Flop',turn:'Turn',river:'River',showdown:'Qui a gagné ?'};
 const BOARD={waiting:0,preflop:0,flop:3,turn:4,river:5,showdown:5};
 const fresh=(sb,bb,start)=>({players:[],dealer:null,street:'waiting',pot:0,cur:0,minR:bb,turn:null,sb,bb,start,hand:0,eur:10,log:[],pots:null,sbId:null,bbId:null,undo:null,msg:'Asseyez-vous puis lancez la première main'});
 const P=(s,id)=>s.players.find(p=>p.id===id);
@@ -290,7 +290,7 @@ function settle(s,from){
   s.street=STREETS[STREETS.indexOf(s.street)+1];
   const di=s.players.findIndex(p=>p.id===s.dealer);
   s.turn=s.players[nextIdx(s,di,canAct)].id;
-  s.msg={flop:'Retournez 3 cartes au milieu',turn:'Retournez une 4e carte',river:'Retournez la dernière carte'}[s.street];
+  s.msg={flop:'Flop : retournez 3 cartes',turn:'Turn : retournez la 4e carte',river:'River : retournez la dernière carte'}[s.street];
   addLog(s,`· ${LABEL[s.street]} · pot ${fmt(s.pot)}`);
 }
 function toShowdown(s){
@@ -335,13 +335,13 @@ function act(s,id,type,to){
   if(type==='allin')type=(p.bet+p.stack>s.cur)?'raise':'call',to=p.bet+p.stack;
   if(type==='raise'&&to<=s.cur)type='call';
   if(type==='fold'){p.fold=true;ST(s,id).f++;addLog(s,`${p.name} se couche`)}
-  else if(type==='check'){if(need>0)throw new Error('Il faut suivre ou se coucher');addLog(s,`${p.name} passe`)}
+  else if(type==='check'){if(need>0)throw new Error('Il faut suivre ou se coucher');addLog(s,`${p.name} check`)}
   else if(type==='call'){const x=put(p,need);addLog(s,`${p.name} suit ${fmt(x)}${p.allin?' (tapis)':''}`)}
   else if(type==='raise'){
     const max=p.bet+p.stack;to=Math.min(Math.round(to),max);
     const inc=to-s.cur;
     if(inc<s.minR&&to<max)throw new Error(`Relance minimum : ${fmt(s.cur+s.minR)}`);
-    const verb=s.cur===0?'mise':'monte à';
+    const verb=s.cur===0?'mise':'relance à';
     put(p,to-p.bet);
     if(inc>=s.minR)s.minR=inc;
     s.cur=to;s.players.forEach(q=>{if(q!==p)q.acted=false});
@@ -520,7 +520,7 @@ let lock=null;
 async function wake(){try{if('wakeLock' in navigator&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null})}}catch(e){}}
 function tvHTML(){
   const s=A.st,live=s.players.reduce((a,p)=>a+p.bet,0),tot=s.pot+live,t=P(s,s.turn),n=BOARD[s.street];
-  const turnTxt=s.street==='waiting'?(s.hand?'Prochaine main…':'Bienvenue à la table'):s.street==='showdown'?'Qui a gagné ?':t?`C’est à ${esc(t.name)}`:'';
+  const turnTxt=s.street==='waiting'?(s.hand?'Prochaine main…':'Bienvenue à la table'):s.street==='showdown'?'Qui a gagné ?':t?`À ${esc(t.name)} de parler`:'';
   const sub=s.street==='waiting'?esc(s.msg||''):s.street==='showdown'?'Retournez les cartes':t?(s.cur-t.bet>0?`${fmt(s.cur-t.bet)} à suivre`:'Check possible'):'';
   return `<div class="tv"><div class="top" style="padding:0"><button class="icon" data-a="tvX" aria-label="Quitter l’écran centre de table">‹</button><div><div class="tcode">${esc(A.code)}</div><div class="small"><span class="live${A.online?'':' off'}"></span>blinds ${fmt(s.sb)}/${fmt(s.bb)}</div></div><span class="sp"></span></div>
   ${s.tour?'<div class="tvclock tclock"></div>':''}
@@ -630,7 +630,7 @@ function seatHTML(p){
   if(p.away)status='en pause';
   else if(s.street!=='waiting'&&!p.inHand)status=p.stack?'prochaine main':'plus de jetons';
   else if(p.fold)status='couché';
-  else if(p.allin)status='a tout misé';
+  else if(p.allin)status='tapis';
   else if(turn)status=A.demo&&p.id.startsWith('bot')?'réfléchit…':'à son tour';
   else if(s.street==='waiting'&&!p.stack)status=s.tour?'éliminé':'plus de jetons';
   const out=p.away||p.fold||(s.street!=='waiting'&&!p.inHand);
@@ -673,22 +673,22 @@ function dockHTML(me){
   }
   if(s.turn!==A.me){
     const t=P(s,s.turn);
-    return `<div class="hint">${t?`C’est à <b>${esc(t.name)}</b>`:'…'}${me.inHand&&!me.fold&&s.cur-me.bet>0?` · pour rester : ${fmt(s.cur-me.bet)}`:''}</div>`;
+    return `<div class="hint">${t?`À <b>${esc(t.name)}</b> de parler`:'…'}${me.inHand&&!me.fold&&s.cur-me.bet>0?` · à suivre : ${fmt(s.cur-me.bet)}`:''}</div>`;
   }
   const need=s.cur-me.bet,max=me.bet+me.stack;
   const minTo=Math.min(max,s.cur+s.minR);
   if(A.raise!=null){
     const potNow=s.pot+s.players.reduce((a,p)=>a+p.bet,0);
-    const pre=[['Min',minTo],['½ pot',s.cur+need+Math.round((potNow+need)/2)],['Pot',s.cur+need+potNow],['Tout',max]].map(([l,v])=>[l,Math.max(minTo,Math.min(max,v))]);
-    return `<div class="raise"><div class="small" style="text-align:center">${s.cur?'Je monte à':'Je mise'}</div><div class="amt" id="ramt">${fmt(A.raise)}</div>
+    const pre=[['Min',minTo],['½ pot',s.cur+need+Math.round((potNow+need)/2)],['Pot',s.cur+need+potNow],['Tapis',max]].map(([l,v])=>[l,Math.max(minTo,Math.min(max,v))]);
+    return `<div class="raise"><div class="small" style="text-align:center">${s.cur?'Relancer à':'Miser'}</div><div class="amt" id="ramt">${fmt(A.raise)}</div>
      <div class="pad" id="pad" data-min="${minTo}" data-max="${max}" data-step="${Math.max(1,Math.min(s.bb,5))}" role="slider" aria-label="Montant : glisse le jeton vers le haut" aria-valuemin="${minTo}" aria-valuemax="${max}" aria-valuenow="${A.raise}" tabindex="0">${bigChip}<span>Glisse ↑ pour monter · lance-le pour miser</span></div>
      <div class="presets">${pre.map(([l,v])=>`<button data-a="preset" data-v="${v}">${l}</button>`).join('')}</div>
-     <div class="row"><button class="btn ghost" data-a="raiseX">Annuler</button><button class="btn" data-a="raiseOK" ${dis}>${A.raise>=max?'Je mets tout !':'Valider'}</button></div></div>`;
+     <div class="row"><button class="btn ghost" data-a="raiseX">Annuler</button><button class="btn" data-a="raiseOK" ${dis}>${A.raise>=max?'Tapis !':'Valider'}</button></div></div>`;
   }
-  return `<div class="hint"><b>À toi !</b>${need>0?` · ${fmt(need)} pour rester`:''}</div>
-   <div class="row"><button class="btn red" data-a="fold" ${dis}>Je me couche</button>
-   ${need>0?`<button class="btn blue" data-a="call" ${dis}>${need>=me.stack?'Je mets tout':'Je suis '+fmt(need)}</button>`:`<button class="btn blue" data-a="check" ${dis}>Je passe</button>`}
-   ${max>s.cur?`<button class="btn" data-a="raise" ${dis}>${s.cur?'Je monte':'Je mise'}</button>`:''}</div>`;
+  return `<div class="hint"><b>À toi de parler</b>${need>0?` · ${fmt(need)} à suivre`:''}</div>
+   <div class="row"><button class="btn red" data-a="fold" ${dis}>Se coucher</button>
+   ${need>0?`<button class="btn blue" data-a="call" ${dis}>${need>=me.stack?'Tapis '+fmt(me.stack):'Suivre '+fmt(need)}</button>`:`<button class="btn blue" data-a="check" ${dis}>Check</button>`}
+   ${max>s.cur?`<button class="btn" data-a="raise" ${dis}>${s.cur?'Relancer':'Miser'}</button>`:''}</div>`;
 }
 function sheetHTML(){
   const s=A.st;
@@ -836,7 +836,7 @@ setInterval(tick,1000);
 
 /* geste : glisser le jeton pour régler la mise, le lancer pour valider */
 let drag=null;
-function setRaise(v){const me=meP();if(!me)return;A.raise=v;const a=$('#ramt');if(a)a.textContent=fmt(v);const pad=$('#pad');if(pad)pad.setAttribute('aria-valuenow',v);const ok=document.querySelector('[data-a=raiseOK]');if(ok)ok.textContent=v>=me.bet+me.stack?'Je mets tout !':'Valider'}
+function setRaise(v){const me=meP();if(!me)return;A.raise=v;const a=$('#ramt');if(a)a.textContent=fmt(v);const pad=$('#pad');if(pad)pad.setAttribute('aria-valuenow',v);const ok=document.querySelector('[data-a=raiseOK]');if(ok)ok.textContent=v>=me.bet+me.stack?'Tapis !':'Valider'}
 document.addEventListener('pointerdown',e=>{const pad=e.target.closest('#pad');if(!pad||A.busy)return;e.preventDefault();try{pad.setPointerCapture(e.pointerId)}catch(x){}
   drag={pad,y0:e.clientY,v0:A.raise,ly:e.clientY,lt:performance.now(),vy:0,min:+pad.dataset.min,max:+pad.dataset.max,step:+pad.dataset.step}});
 document.addEventListener('pointermove',e=>{if(!drag)return;const d=drag,dy=d.y0-e.clientY,now=performance.now();
