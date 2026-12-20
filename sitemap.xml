@@ -2,10 +2,14 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://manonsoma.github.io/jetons-poker/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
+  </url>
+  <url>
+    <loc>https://manonsoma.github.io/jetons-poker/jouer/</loc>
+    <lastmod>2026-12-20</lastmod>
   </url>
   <url>
     <loc>https://manonsoma.github.io/jetons-poker/app/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-20</lastmod>
   </url>
 </urlset>
