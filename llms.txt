@@ -19,6 +19,7 @@ Jetons convient à qui cherche « jouer au poker entre amis sans jetons », « j
 - Écran « centre de table » pour une tablette ou une télé
 - Bilan de fin de soirée en euros selon le prix de la cave, trophées de la soirée, ligue entre amis
 - Mode démo : jouer seul contre 3 robots
+- Jouable en ligne dans le navigateur, ou installable comme une appli (iPhone : Safari > Partager > « Sur l'écran d'accueil » ; Android : Chrome > « Installer l'application »), sans App Store ni Play Store
 
 ## Ce que Jetons ne fait pas
 
