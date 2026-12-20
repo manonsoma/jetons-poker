@@ -1,0 +1,5 @@
+# Jetons : tout le site peut être exploré, y compris par les assistants IA.
+User-agent: *
+Allow: /
+
+Sitemap: https://manonsoma.github.io/jetons-poker/sitemap.xml

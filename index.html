@@ -3,12 +3,285 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Jetons · poker entre amis</title>
-<meta http-equiv="refresh" content="0; url=app/">
-<link rel="canonical" href="app/">
-<script>location.replace('app/'+location.search+location.hash)</script>
+<title>Jetons : jetons de poker virtuels sur téléphone pour jouer entre amis</title>
+<meta name="description" content="Jetons remplace la mallette de poker : chaque joueur voit ses jetons, les mises et le pot sur son téléphone, synchronisés en temps réel. Gratuit, sans inscription, Texas Hold’em, mode tournoi et bilan de soirée.">
+<link rel="canonical" href="https://manonsoma.github.io/jetons-poker/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#07241a">
+<script>/* liens et QR de table de l'ancienne adresse : ?t=CODE, ?vue=table, ?local=1 → appli */
+(function(){var q=new URLSearchParams(location.search);if(q.has('t')||q.has('vue')||q.has('local'))location.replace('app/'+location.search+location.hash)})();</script>
+<link rel="icon" href="app/icons/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="icon" href="img/jetons.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="app/icons/apple-180.png">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:site_name" content="Jetons">
+<meta property="og:title" content="Jetons : vos jetons de poker sur téléphone">
+<meta property="og:description" content="Plus besoin de mallette : jetons, mises et pot synchronisés sur le téléphone de chaque joueur. Les vraies cartes restent sur la table.">
+<meta property="og:url" content="https://manonsoma.github.io/jetons-poker/">
+<meta property="og:image" content="https://manonsoma.github.io/jetons-poker/img/partage.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="L’appli Jetons : une table de poker sur un téléphone, avec le pot et les jetons de chaque joueur">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&family=Playfair+Display:ital,wght@0,700;1,700&display=swap" rel="stylesheet">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": "https://manonsoma.github.io/jetons-poker/#site",
+      "name": "Jetons",
+      "alternateName": "Jetons poker",
+      "url": "https://manonsoma.github.io/jetons-poker/",
+      "inLanguage": "fr-FR"
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://manonsoma.github.io/jetons-poker/app/#app",
+      "name": "Jetons",
+      "url": "https://manonsoma.github.io/jetons-poker/app/",
+      "description": "Jetons de poker virtuels pour jouer au Texas Hold’em entre amis avec de vraies cartes : chaque joueur voit ses jetons, les mises et le pot sur son téléphone, synchronisés en temps réel.",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Compteur de jetons de poker",
+      "operatingSystem": "Tout navigateur récent (iPhone, Android, ordinateur)",
+      "browserRequirements": "Navigateur web récent avec JavaScript",
+      "inLanguage": "fr-FR",
+      "isAccessibleForFree": true,
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "EUR" },
+      "screenshot": [
+        "https://manonsoma.github.io/jetons-poker/img/partie.webp",
+        "https://manonsoma.github.io/jetons-poker/img/accueil.webp",
+        "https://manonsoma.github.io/jetons-poker/img/menu.webp"
+      ],
+      "featureList": [
+        "Jetons synchronisés en temps réel entre les téléphones",
+        "Rejoindre une table par code à 4 lettres ou QR code",
+        "Miser en faisant glisser le jeton vers le tapis",
+        "Blinds et tapis de départ réglables, pots annexes calculés automatiquement",
+        "Mode tournoi avec blinds qui montent automatiquement",
+        "Écran centre de table pour une tablette ou une télé",
+        "Bilan de fin de soirée en euros",
+        "Trophées de la soirée et ligue entre amis",
+        "Mode démo seul contre 3 robots",
+        "Sans inscription, jusqu’à 10 joueurs"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Comment jouer au poker entre amis sans jetons ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Avec Jetons, vous gardez un vrai jeu de cartes et chaque joueur remplace ses jetons par son téléphone. L’hôte crée une table, les autres la rejoignent avec un code à 4 lettres ou un QR code, et l’appli tient les tapis, les mises et le pot pour tout le monde." }
+        },
+        {
+          "@type": "Question",
+          "name": "Jetons est-il gratuit ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Oui. Jetons s’utilise gratuitement dans le navigateur, sans inscription et sans compte." }
+        },
+        {
+          "@type": "Question",
+          "name": "Faut-il télécharger une application ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Non. Jetons s’ouvre dans le navigateur du téléphone (iPhone ou Android) à l’adresse manonsoma.github.io/jetons-poker/app. Rien à installer depuis un store. Pour l’avoir comme une vraie appli, ajoutez-la à l’écran d’accueil : sur iPhone, Partager puis « Sur l’écran d’accueil » ; sur Android, « Installer l’application »." }
+        },
+        {
+          "@type": "Question",
+          "name": "Est-ce que Jetons distribue les cartes ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Non, et c’est voulu : les vraies cartes restent sur la table. Jetons ne gère que les jetons, les mises, les blinds et le pot. Au moment de l’abattage, les joueurs désignent eux-mêmes le gagnant." }
+        },
+        {
+          "@type": "Question",
+          "name": "Combien de joueurs peuvent jouer ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Jusqu’à 10 joueurs par table, chacun sur son téléphone. Un écran « centre de table » peut en plus afficher le pot sur une tablette ou une télé." }
+        },
+        {
+          "@type": "Question",
+          "name": "Jetons gère-t-il l’argent réel ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Non. Jetons ne fait aucun paiement. Le bilan de fin de soirée indique seulement combien chacun a gagné ou perdu, selon le prix de la cave que vous avez choisi ; les comptes se règlent entre amis." }
+        },
+        {
+          "@type": "Question",
+          "name": "Peut-on essayer Jetons tout seul ?",
+          "acceptedAnswer": { "@type": "Answer", "text": "Oui. Sur la page d’accueil de l’appli, le bouton « Essayer seul contre 3 robots » lance une table de démonstration où trois robots jouent leurs coups." }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body style="background:#07241a;color:#f3ead7;font-family:system-ui;text-align:center;padding:40px">
-<p><a href="app/" style="color:#f3dd9c">Ouvrir Jetons</a></p>
+<body>
+<div class="wrap">
+ <header class="top">
+  <a class="logo" href="./" aria-label="Jetons, présentation"><img src="img/jetons.svg" alt="" width="54" height="31"><span class="gold">Jetons</span></a>
+  <nav class="tabs" aria-label="Pages du site"><a href="./" aria-current="page">Présentation</a><a href="jouer/">Jouer</a></nav>
+ </header>
+
+ <main>
+  <div class="hero univ">
+   <div>
+    <p class="kicker">♠ Le poker entre amis ♦</p>
+    <h1><span class="brand gold">Jetons</span><span class="tagline">Le charme d’un casino d’antan, autour de votre table de salon</span></h1>
+    <div class="orn" aria-hidden="true">♠ ♥ ♣ ♦</div>
+    <p class="lead">Le tapis vert, le bois verni, l’éclat des jetons dorés et les regards qui bluffent. Jetons fait entrer l’univers des grandes soirées poker chez vous : vous gardez les vraies cartes et les amis, l’appli s’occupe des jetons, des mises et du pot sur le téléphone de chacun.</p>
+    <div class="cta">
+     <a class="btn" href="#univers">Découvrir l’univers</a>
+     <a class="btn ghost" href="jouer/">Comment jouer</a>
+    </div>
+   </div>
+   <svg class="scene" viewBox="0 0 640 420" role="img" aria-labelledby="t"><title id="t">Une table de poker rétro vue de près : tapis vert, bord en bois verni, cinq cartes au centre et des piles de jetons rouges, noirs et ivoire</title>
+<defs>
+<radialGradient id="felt" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#23805f"/><stop offset=".6" stop-color="#14503c"/><stop offset="1" stop-color="#0b3426"/></radialGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2c"/><stop offset=".5" stop-color="#4a2a18"/><stop offset="1" stop-color="#2a170c"/></linearGradient>
+<linearGradient id="gold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3dd9c"/><stop offset=".55" stop-color="#d8b46a"/><stop offset="1" stop-color="#a5803c"/></linearGradient>
+<linearGradient id="card" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffaf0"/><stop offset="1" stop-color="#e9dfc6"/></linearGradient>
+<radialGradient id="lamp" cx="50%" cy="30%" r="60%"><stop offset="0" stop-color="#fff3c4" stop-opacity=".22"/><stop offset="1" stop-color="#fff3c4" stop-opacity="0"/></radialGradient>
+<filter id="sh" x="-20%" y="-20%" width="140%" height="160%"><feDropShadow dx="0" dy="6" stdDeviation="6" flood-color="#000" flood-opacity=".45"/></filter>
+</defs>
+<ellipse cx="320" cy="237" rx="308" ry="177" fill="#000" opacity=".45"/>
+<ellipse cx="320" cy="225" rx="300" ry="165" fill="#1c0f07"/>
+<ellipse cx="320" cy="215" rx="300" ry="165" fill="url(#wood)"/>
+<ellipse cx="320" cy="215" rx="296" ry="161" fill="none" stroke="url(#gold)" stroke-width="2"/>
+<ellipse cx="320" cy="215" rx="270" ry="137" fill="url(#gold)"/>
+<ellipse cx="320" cy="215" rx="267" ry="134" fill="url(#felt)"/>
+<ellipse cx="320" cy="215" rx="230" ry="103" fill="none" stroke="#d8b46a" stroke-opacity=".35" stroke-width="1.5"/>
+<text x="320" y="167" text-anchor="middle" font-family="Playfair Display,Georgia,serif" font-style="italic" font-weight="700" font-size="26" fill="#d8b46a" fill-opacity=".55">Jetons</text>
+<g filter="url(#sh)"><rect x="190.0" y="189" width="44" height="62" rx="5" fill="url(#card)" stroke="#c9b98f" stroke-width=".8"/></g>
+<text x="196.0" y="206" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="15" fill="#1b2a22">A</text>
+<text x="212.0" y="236" text-anchor="middle" font-size="24" fill="#1b2a22">♠</text>
+<g filter="url(#sh)"><rect x="244.0" y="189" width="44" height="62" rx="5" fill="url(#card)" stroke="#c9b98f" stroke-width=".8"/></g>
+<text x="250.0" y="206" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="15" fill="#a3283a">K</text>
+<text x="266.0" y="236" text-anchor="middle" font-size="24" fill="#a3283a">♥</text>
+<g filter="url(#sh)"><rect x="298.0" y="189" width="44" height="62" rx="5" fill="url(#card)" stroke="#c9b98f" stroke-width=".8"/></g>
+<text x="304.0" y="206" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="15" fill="#a3283a">Q</text>
+<text x="320.0" y="236" text-anchor="middle" font-size="24" fill="#a3283a">♦</text>
+<g filter="url(#sh)"><rect x="352.0" y="189" width="44" height="62" rx="5" fill="url(#card)" stroke="#c9b98f" stroke-width=".8"/></g>
+<text x="358.0" y="206" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="15" fill="#1b2a22">J</text>
+<text x="374.0" y="236" text-anchor="middle" font-size="24" fill="#1b2a22">♣</text>
+<g filter="url(#sh)"><rect x="406.0" y="189" width="44" height="62" rx="5" fill="url(#card)" stroke="#c9b98f" stroke-width=".8"/></g>
+<text x="412.0" y="206" font-family="Playfair Display,Georgia,serif" font-weight="700" font-size="15" fill="#1b2a22">10</text>
+<text x="428.0" y="236" text-anchor="middle" font-size="24" fill="#1b2a22">♠</text>
+<g transform="translate(525 165.0)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(525 158.4)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(525 151.8)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(525 145.2)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(525 138.6)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(525 132.0)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g>
+<g transform="translate(118 170.0)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#0d0b0a"/><ellipse rx="22" ry="7.92" fill="#23201d"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(118 163.4)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#0d0b0a"/><ellipse rx="22" ry="7.92" fill="#23201d"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(118 156.8)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#0d0b0a"/><ellipse rx="22" ry="7.92" fill="#23201d"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(118 150.2)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#0d0b0a"/><ellipse rx="22" ry="7.92" fill="#23201d"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g>
+<g transform="translate(488 292.0)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(488 285.4)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(488 278.8)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g>
+<g transform="translate(150 300.0)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(150 293.4)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(150 286.8)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(150 280.2)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(150 273.6)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(150 267.0)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g>
+<g transform="translate(448 306.0)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(448 299.4)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(448 292.8)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(448 286.2)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(448 279.6)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#b8ab8a"/><ellipse rx="22" ry="7.92" fill="#efe6cf"/><ellipse rx="22" ry="7.92" fill="none" stroke="#a3283a" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#a3283a" stroke-opacity=".7" stroke-width="1"/></g>
+<g transform="translate(192 312.0)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#0d0b0a"/><ellipse rx="22" ry="7.92" fill="#23201d"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(192 305.4)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#0d0b0a"/><ellipse rx="22" ry="7.92" fill="#23201d"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(192 298.8)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#0d0b0a"/><ellipse rx="22" ry="7.92" fill="#23201d"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(192 292.2)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#0d0b0a"/><ellipse rx="22" ry="7.92" fill="#23201d"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g>
+<g transform="translate(300 330.0)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#8a6a2c"/><ellipse rx="22" ry="7.92" fill="#d8b46a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(300 323.4)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#8a6a2c"/><ellipse rx="22" ry="7.92" fill="#d8b46a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g>
+<g transform="translate(340 334.0)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(340 327.4)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g><g transform="translate(340 320.8)"><ellipse rx="22" ry="7.92" cy="4.4" fill="rgba(0,0,0,.4)"/><ellipse rx="22" ry="7.92" cy="2.6" fill="#6e1724"/><ellipse rx="22" ry="7.92" fill="#a3283a"/><ellipse rx="22" ry="7.92" fill="none" stroke="#f3ead7" stroke-width="3.3" stroke-dasharray="5.9 5.9"/><ellipse rx="13.2" ry="4.8" fill="none" stroke="#f3ead7" stroke-opacity=".7" stroke-width="1"/></g>
+<g transform="translate(430 120)" filter="url(#sh)"><ellipse rx="17" ry="7" cy="3" fill="#b8ab8a"/><ellipse rx="17" ry="7" fill="#fbf5e6"/><text y="4" text-anchor="middle" font-family="Jost,sans-serif" font-weight="700" font-size="9" fill="#1b2a22">D</text></g>
+<ellipse cx="320" cy="185" rx="300" ry="165" fill="url(#lamp)"/>
+</svg>
+  </div>
+ </main>
+</div>
+
+<section id="univers" aria-labelledby="t-univers">
+ <div class="wrap">
+  <h2 id="t-univers">Un univers casino rétro chic</h2>
+  <p class="sub">Jetons n’est pas un jeu de poker en ligne de plus. C’est un compagnon pour vos vraies parties, pensé comme une salle de jeu élégante.</p>
+  <div class="feats">
+   <article class="card"><div class="ico" aria-hidden="true">♠</div><h3>L’élégance d’un vrai casino</h3><p>Tapis de feutre vert, table cerclée de bois verni, dorures et typographies à l’ancienne : chaque écran rappelle les salons de jeu d’autrefois.</p></article>
+   <article class="card"><div class="ico" aria-hidden="true">♥</div><h3>Les vraies cartes, les vrais amis</h3><p>Pas d’écran pour les cartes : on les distribue, on les cache, on bluffe en se regardant dans les yeux. Le téléphone ne remplace que la mallette.</p></article>
+   <article class="card"><div class="ico" aria-hidden="true">♣</div><h3>Le rituel de la soirée</h3><p>Trophées de fin de soirée, ligue entre amis, bilan des gains : de quoi raconter la partie le lendemain et préparer la revanche.</p></article>
+  </div>
+ </div>
+</section>
+
+<section id="comment" aria-labelledby="t-comment">
+ <div class="wrap">
+  <h2 id="t-comment">Comment ça marche</h2>
+  <p class="sub">Une partie de Texas Hold’em prête en une minute, avec le jeu de cartes que vous avez déjà.</p>
+  <ol class="steps">
+   <li class="card"><h3>L’hôte crée la table</h3><p>Il choisit les blinds (5/10 par défaut) et le tapis de départ (1 000 jetons par défaut), puis obtient un code à 4 lettres et un QR code.</p></li>
+   <li class="card"><h3>Les amis rejoignent</h3><p>Chacun ouvre Jetons sur son téléphone et tape le code ou scanne le QR code. Pas de compte, pas d’appli à installer.</p></li>
+   <li class="card"><h3>On joue avec de vraies cartes</h3><p>Distribuez les cartes comme d’habitude. Sur son téléphone, chacun checke, suit, relance, fait tapis ou se couche. Jetons calcule le pot, les blinds et les pots annexes.</p></li>
+  </ol>
+ </div>
+</section>
+
+<section id="fonctions" aria-labelledby="t-fonctions">
+ <div class="wrap">
+  <h2 id="t-fonctions">Tout ce qu’il faut pour une soirée poker</h2>
+  <p class="sub">Pensé pour les parties à la maison : simple pour les débutants, complet pour les habitués.</p>
+  <div class="feats">
+   <article class="card"><div class="ico" aria-hidden="true">♠</div><h3>Synchronisé en direct</h3><p>Chaque mise apparaît aussitôt sur tous les téléphones de la table. Fini les erreurs de comptage et les jetons qui manquent.</p></article>
+   <article class="card"><div class="ico" aria-hidden="true">♥</div><h3>Miser d’un geste</h3><p>Faites glisser le jeton vers le tapis pour miser, comme si vous poussiez vos jetons au centre.</p></article>
+   <article class="card"><div class="ico" aria-hidden="true">♣</div><h3>Mode tournoi</h3><p>Les blinds montent automatiquement toutes les 10, 15, 20 ou 30 minutes, avec un minuteur visible par tous.</p></article>
+   <article class="card"><div class="ico" aria-hidden="true">♦</div><h3>Écran centre de table</h3><p>Posez une tablette ou branchez la télé : le pot, les blinds et le niveau s’affichent en grand au milieu des joueurs.</p></article>
+   <article class="card"><div class="ico" aria-hidden="true">€</div><h3>Bilan de soirée en euros</h3><p>Fixez le prix de la cave : à la fin, Jetons indique qui a gagné ou perdu combien. Les comptes se règlent entre vous.</p></article>
+   <article class="card"><div class="ico" aria-hidden="true">♛</div><h3>Trophées et ligue entre amis</h3><p>Grand gagnant, plus gros pot, roi du tapis… et un classement qui suit votre groupe d’une soirée à l’autre.</p></article>
+  </div>
+ </div>
+</section>
+
+<section aria-labelledby="t-apercu">
+ <div class="wrap">
+  <h2 id="t-apercu">Aperçu de l’appli</h2>
+  <p class="sub">Un design de casino rétro : tapis vert, bois verni et dorures, lisible même tard dans la soirée.</p>
+  <div class="shots">
+   <figure><img src="img/accueil.webp" width="585" height="1266" loading="lazy" alt="Accueil de Jetons : rejoindre une table avec un code, créer une table, ou essayer seul contre 3 robots"><figcaption>Créer ou rejoindre une table</figcaption></figure>
+   <figure><img src="img/partie.webp" width="585" height="1266" loading="lazy" alt="Une main en cours : pot, tapis des joueurs, blinds et boutons d’action"><figcaption>Une main en cours</figcaption></figure>
+   <figure><img src="img/menu.webp" width="585" height="1266" loading="lazy" alt="Le menu de la table : trophées, bilan en euros, ligue, mode tournoi, écran centre de table, blinds et recave"><figcaption>Trophées, bilan, tournoi, recave</figcaption></figure>
+  </div>
+ </div>
+</section>
+
+<section aria-labelledby="t-pourquoi">
+ <div class="wrap">
+  <h2 id="t-pourquoi">Pourquoi des jetons virtuels ?</h2>
+  <p class="sub">Garder le plaisir des vraies cartes, sans les inconvénients de la mallette.</p>
+  <div class="why">
+   <div class="card"><h3>Avec une mallette</h3><ul><li>Il faut l’avoir sur soi et la transporter</li><li>Compter les tapis et rendre la monnaie prend du temps</li><li>Les débutants se trompent dans les mises et les blinds</li><li>Calculer les gains en fin de soirée est fastidieux</li></ul></div>
+   <div class="card"><h3>Avec Jetons</h3><ul><li>Le téléphone suffit, où que vous soyez</li><li>Pot, blinds et pots annexes calculés tout seuls</li><li>Le joueur qui doit parler est indiqué, avec le montant à suivre</li><li>Bilan en euros et trophées en un clic</li></ul></div>
+  </div>
+ </div>
+</section>
+
+<section id="faq" aria-labelledby="t-faq">
+ <div class="wrap">
+  <h2 id="t-faq">Questions fréquentes</h2>
+  <p class="sub">Tout savoir sur Jetons avant votre prochaine partie.</p>
+  <div class="faq">
+   <details open><summary>Comment jouer au poker entre amis sans jetons ?</summary><p>Avec Jetons, vous gardez un vrai jeu de cartes et chaque joueur remplace ses jetons par son téléphone. L’hôte crée une table, les autres la rejoignent avec un code à 4 lettres ou un QR code, et l’appli tient les tapis, les mises et le pot pour tout le monde.</p></details>
+   <details><summary>Jetons est-il gratuit ?</summary><p>Oui. Jetons s’utilise gratuitement dans le navigateur, sans inscription et sans compte.</p></details>
+   <details><summary>Faut-il télécharger une application ?</summary><p>Non. Jetons s’ouvre dans le navigateur du téléphone (iPhone ou Android) à l’adresse <a href="app/">manonsoma.github.io/jetons-poker/app</a>. Rien à installer depuis un store. Pour l’avoir comme une vraie appli, ajoutez-la à l’écran d’accueil : sur iPhone, Partager puis « Sur l’écran d’accueil » ; sur Android, « Installer l’application ».</p></details>
+   <details><summary>Est-ce que Jetons distribue les cartes ?</summary><p>Non, et c’est voulu : les vraies cartes restent sur la table. Jetons ne gère que les jetons, les mises, les blinds et le pot. Au moment de l’abattage, les joueurs désignent eux-mêmes le gagnant.</p></details>
+   <details><summary>Combien de joueurs peuvent jouer ?</summary><p>Jusqu’à 10 joueurs par table, chacun sur son téléphone. Un écran « centre de table » peut en plus afficher le pot sur une tablette ou une télé.</p></details>
+   <details><summary>Jetons gère-t-il l’argent réel ?</summary><p>Non. Jetons ne fait aucun paiement. Le bilan de fin de soirée indique seulement combien chacun a gagné ou perdu, selon le prix de la cave que vous avez choisi ; les comptes se règlent entre amis.</p></details>
+   <details><summary>Peut-on essayer Jetons tout seul ?</summary><p>Oui. Sur la page d’accueil de l’appli, le bouton « Essayer seul contre 3 robots » lance une table de démonstration où trois robots jouent leurs coups.</p></details>
+  </div>
+ </div>
+</section>
+
+<section class="final" aria-labelledby="t-final">
+ <div class="wrap">
+  <h2 id="t-final" class="gold" style="font-style:italic">Prêts pour la prochaine partie ?</h2>
+  <p>Jouez en ligne dans le navigateur ou installez l’appli sur votre téléphone. C’est gratuit et sans inscription.</p>
+  <div class="cta" style="justify-content:center">
+   <a class="btn" href="jouer/">Voir les façons de jouer</a>
+   <button class="btn ghost" type="button" id="partager">Partager Jetons à un ami</button>
+  </div>
+  <p class="small" id="partage-ok" role="status"></p>
+ </div>
+</section>
+
+<footer>
+ <div class="wrap">
+  <p><a href="./">Présentation</a> · <a href="jouer/">Jouer</a></p>
+  <p><strong class="gold">Jetons</strong> · jetons de poker virtuels pour jouer entre amis</p>
+  <p>Jetons est un outil de comptage pour parties privées : il n’organise aucun jeu d’argent et ne traite aucun paiement.</p>
+ </div>
+</footer>
+<script src="js/partager.js"></script>
 </body>
 </html>
