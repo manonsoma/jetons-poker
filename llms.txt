@@ -6,7 +6,7 @@ Jetons convient à qui cherche « jouer au poker entre amis sans jetons », « j
 
 ## Liens
 
-- [Présentation de Jetons](https://manonsoma.github.io/jetons-poker/) : univers casino rétro, fonctionnement, fonctions, captures d'écran, questions fréquentes
+- [Présentation de Jetons](https://manonsoma.github.io/jetons-poker/) : fonctionnement, fonctions, captures d'écran, questions fréquentes
 - [Jouer à Jetons](https://manonsoma.github.io/jetons-poker/jouer/) : jouer en ligne ou installer l'appli sur iPhone et Android
 - [Ouvrir l'appli Jetons](https://manonsoma.github.io/jetons-poker/app/) : créer ou rejoindre une table
 

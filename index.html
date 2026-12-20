@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Jetons : jetons de poker virtuels sur téléphone pour jouer entre amis</title>
-<meta name="description" content="Jetons remplace la mallette de poker : chaque joueur voit ses jetons, les mises et le pot sur son téléphone, synchronisés en temps réel. Gratuit, sans inscription, Texas Hold’em, mode tournoi et bilan de soirée.">
+<meta name="description" content="Pas de mallette ? Avec Jetons, chacun a ses jetons de poker sur son téléphone : tapis, mises et pot se mettent à jour chez tout le monde. On garde les vraies cartes. Gratuit, sans compte, jusqu’à 10 joueurs.">
 <link rel="canonical" href="https://manonsoma.github.io/jetons-poker/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#07241a">
@@ -78,38 +78,51 @@
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Comment jouer au poker entre amis sans jetons ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Avec Jetons, vous gardez un vrai jeu de cartes et chaque joueur remplace ses jetons par son téléphone. L’hôte crée une table, les autres la rejoignent avec un code à 4 lettres ou un QR code, et l’appli tient les tapis, les mises et le pot pour tout le monde." }
+          "name": "C’est gratuit ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Pas d’abonnement, pas de compte à créer, pas de pub."
+          }
         },
         {
           "@type": "Question",
-          "name": "Jetons est-il gratuit ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Oui. Jetons s’utilise gratuitement dans le navigateur, sans inscription et sans compte." }
+          "name": "Il faut télécharger une appli ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, Jetons marche dans le navigateur du téléphone, iPhone comme Android. Si tu veux une icône sur ton écran d’accueil, l’onglet Jouer explique comment l’installer en trois gestes."
+          }
         },
         {
           "@type": "Question",
-          "name": "Faut-il télécharger une application ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Non. Jetons s’ouvre dans le navigateur du téléphone (iPhone ou Android) à l’adresse manonsoma.github.io/jetons-poker/app. Rien à installer depuis un store. Pour l’avoir comme une vraie appli, ajoutez-la à l’écran d’accueil : sur iPhone, Partager puis « Sur l’écran d’accueil » ; sur Android, « Installer l’application »." }
+          "name": "Jetons distribue les cartes ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non, et c’est fait exprès. On joue avec un vrai paquet. Jetons s’occupe seulement des jetons, des mises, des blinds et du pot. À l’abattage, c’est vous qui dites qui a gagné."
+          }
         },
         {
           "@type": "Question",
-          "name": "Est-ce que Jetons distribue les cartes ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Non, et c’est voulu : les vraies cartes restent sur la table. Jetons ne gère que les jetons, les mises, les blinds et le pot. Au moment de l’abattage, les joueurs désignent eux-mêmes le gagnant." }
+          "name": "On peut jouer à combien ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "De 2 à 10 joueurs par table, chacun sur son téléphone."
+          }
         },
         {
           "@type": "Question",
-          "name": "Combien de joueurs peuvent jouer ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Jusqu’à 10 joueurs par table, chacun sur son téléphone. Un écran « centre de table » peut en plus afficher le pot sur une tablette ou une télé." }
+          "name": "Il y a de l’argent en jeu dans l’appli ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Non. Jetons ne fait aucun paiement. Le bilan en euros est juste un calcul : si vous jouez avec une cave à 10 €, il te dit qui a gagné ou perdu combien, et vous réglez entre vous."
+          }
         },
         {
           "@type": "Question",
-          "name": "Jetons gère-t-il l’argent réel ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Non. Jetons ne fait aucun paiement. Le bilan de fin de soirée indique seulement combien chacun a gagné ou perdu, selon le prix de la cave que vous avez choisi ; les comptes se règlent entre amis." }
-        },
-        {
-          "@type": "Question",
-          "name": "Peut-on essayer Jetons tout seul ?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Oui. Sur la page d’accueil de l’appli, le bouton « Essayer seul contre 3 robots » lance une table de démonstration où trois robots jouent leurs coups." }
+          "name": "Je peux tester tout seul ?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Oui. Sur l’accueil de l’appli, appuie sur « Essayer seul contre 3 robots ». Les robots jouent leurs coups et tu vois comment tout fonctionne."
+          }
         }
       ]
     }
@@ -120,25 +133,20 @@
 <link rel="stylesheet" href="css/site.css">
 </head>
 <body>
-<div class="wrap">
- <header class="top">
-  <a class="logo" href="./" aria-label="Jetons, présentation"><img src="img/jetons.svg" alt="" width="54" height="31"><span class="gold">Jetons</span></a>
-  <nav class="tabs" aria-label="Pages du site"><a href="./" aria-current="page">Présentation</a><a href="jouer/">Jouer</a></nav>
- </header>
-
- <main>
-  <div class="hero univ">
-   <div>
-    <p class="kicker">♠ Le poker entre amis ♦</p>
-    <h1><span class="brand gold">Jetons</span><span class="tagline">Le charme d’un casino d’antan, autour de votre table de salon</span></h1>
-    <div class="orn" aria-hidden="true">♠ ♥ ♣ ♦</div>
-    <p class="lead">Le tapis vert, le bois verni, l’éclat des jetons dorés et les regards qui bluffent. Jetons fait entrer l’univers des grandes soirées poker chez vous : vous gardez les vraies cartes et les amis, l’appli s’occupe des jetons, des mises et du pot sur le téléphone de chacun.</p>
-    <div class="cta">
-     <a class="btn" href="#univers">Découvrir l’univers</a>
-     <a class="btn ghost" href="jouer/">Comment jouer</a>
+<div class="felt">
+ <div class="wrap">
+  <header class="top">
+   <a class="logo" href="./" aria-label="Jetons, présentation"><img src="img/jetons.svg" alt="" width="50" height="28">Jetons</a>
+   <nav class="tabs" aria-label="Pages du site"><a href="./" aria-current="page">Présentation</a><a href="jouer/">Jouer</a></nav>
+  </header>
+  <main>
+   <div class="intro">
+    <div>
+     <h1>Tes jetons de poker, <em>sur ton téléphone.</em></h1>
+     <p>Les cartes, tu les as. Les potes aussi. La mallette, personne n’y a pensé. Avec Jetons, chacun ouvre l’appli et la partie peut commencer : les tapis, les mises et le pot se mettent à jour chez tout le monde en même temps.</p>
+     <div class="act"><a class="btn" href="#comment">Voir comment ça se passe</a><a class="more" href="jouer/">ou va directement jouer →</a></div>
     </div>
-   </div>
-   <svg class="scene" viewBox="0 0 640 420" role="img" aria-labelledby="t"><title id="t">Une table de poker rétro vue de près : tapis vert, bord en bois verni, cinq cartes au centre et des piles de jetons rouges, noirs et ivoire</title>
+    <svg class="scene" viewBox="0 0 640 420" role="img" aria-labelledby="t"><title id="t">Une table de poker rétro vue de près : tapis vert, bord en bois verni, cinq cartes au centre et des piles de jetons rouges, noirs et ivoire</title>
 <defs>
 <radialGradient id="felt" cx="50%" cy="42%" r="65%"><stop offset="0" stop-color="#23805f"/><stop offset=".6" stop-color="#14503c"/><stop offset="1" stop-color="#0b3426"/></radialGradient>
 <linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a4a2c"/><stop offset=".5" stop-color="#4a2a18"/><stop offset="1" stop-color="#2a170c"/></linearGradient>
@@ -181,95 +189,80 @@
 <g transform="translate(430 120)" filter="url(#sh)"><ellipse rx="17" ry="7" cy="3" fill="#b8ab8a"/><ellipse rx="17" ry="7" fill="#fbf5e6"/><text y="4" text-anchor="middle" font-family="Jost,sans-serif" font-weight="700" font-size="9" fill="#1b2a22">D</text></g>
 <ellipse cx="320" cy="185" rx="300" ry="165" fill="url(#lamp)"/>
 </svg>
-  </div>
- </main>
+    <div class="stamp" aria-hidden="true"><span>Gratuit<br>sans compte</span></div>
+   </div>
+  </main>
+ </div>
 </div>
 
-<section id="univers" aria-labelledby="t-univers">
+<section id="comment" class="paper" aria-labelledby="t-comment">
  <div class="wrap">
-  <h2 id="t-univers">Un univers casino rétro chic</h2>
-  <p class="sub">Jetons n’est pas un jeu de poker en ligne de plus. C’est un compagnon pour vos vraies parties, pensé comme une salle de jeu élégante.</p>
-  <div class="feats">
-   <article class="card"><div class="ico" aria-hidden="true">♠</div><h3>L’élégance d’un vrai casino</h3><p>Tapis de feutre vert, table cerclée de bois verni, dorures et typographies à l’ancienne : chaque écran rappelle les salons de jeu d’autrefois.</p></article>
-   <article class="card"><div class="ico" aria-hidden="true">♥</div><h3>Les vraies cartes, les vrais amis</h3><p>Pas d’écran pour les cartes : on les distribue, on les cache, on bluffe en se regardant dans les yeux. Le téléphone ne remplace que la mallette.</p></article>
-   <article class="card"><div class="ico" aria-hidden="true">♣</div><h3>Le rituel de la soirée</h3><p>Trophées de fin de soirée, ligue entre amis, bilan des gains : de quoi raconter la partie le lendemain et préparer la revanche.</p></article>
+  <h2 id="t-comment">Une partie, concrètement</h2>
+  <div class="story">
+   <ol>
+    <li><h3>Quelqu’un crée la table</h3><p>Il choisit les blinds (5/10 de base) et le tapis de départ (1 000 jetons). Jetons lui donne un code de quatre lettres, genre W8K5, et un QR code.</p></li>
+    <li><h3>Les autres la rejoignent</h3><p>Ils tapent le code ou scannent le QR code avec leur téléphone. Pas de compte, pas de mot de passe, juste un prénom.</p></li>
+    <li><h3>Vous jouez avec un vrai paquet</h3><p>Quand c’est ton tour, ton téléphone te le dit. Tu checkes, tu suis, tu relances, tu fais tapis ou tu te couches. Pour miser, tu peux même faire glisser ton jeton vers le tapis.</p></li>
+    <li><h3>À l’abattage, vous désignez le gagnant</h3><p>Vous retournez les cartes, vous appuyez sur le nom de celui qui gagne, et Jetons lui donne le pot. S’il y a des pots annexes, c’est calculé tout seul.</p></li>
+   </ol>
+   <figure><img class="shot" src="img/partie.webp" width="585" height="1266" loading="lazy" alt="Une main en cours dans Jetons : le pot au centre, les tapis des joueurs et les boutons Se coucher, Suivre et Relancer"><figcaption>C’est à toi : 10 pour suivre.</figcaption></figure>
   </div>
  </div>
 </section>
 
-<section id="comment" aria-labelledby="t-comment">
- <div class="wrap">
-  <h2 id="t-comment">Comment ça marche</h2>
-  <p class="sub">Une partie de Texas Hold’em prête en une minute, avec le jeu de cartes que vous avez déjà.</p>
-  <ol class="steps">
-   <li class="card"><h3>L’hôte crée la table</h3><p>Il choisit les blinds (5/10 par défaut) et le tapis de départ (1 000 jetons par défaut), puis obtient un code à 4 lettres et un QR code.</p></li>
-   <li class="card"><h3>Les amis rejoignent</h3><p>Chacun ouvre Jetons sur son téléphone et tape le code ou scanne le QR code. Pas de compte, pas d’appli à installer.</p></li>
-   <li class="card"><h3>On joue avec de vraies cartes</h3><p>Distribuez les cartes comme d’habitude. Sur son téléphone, chacun checke, suit, relance, fait tapis ou se couche. Jetons calcule le pot, les blinds et les pots annexes.</p></li>
-  </ol>
+<section id="fonctions" class="felt2" aria-labelledby="t-menu">
+ <div class="wrap menu">
+  <h2 id="t-menu">Au menu</h2>
+  <dl>
+   <div class="row"><dt>Mode tournoi</dt><span class="dots"></span><dd>les blinds montent toutes les 10, 15, 20 ou 30 minutes</dd></div>
+   <div class="row"><dt>Centre de table</dt><span class="dots"></span><dd>le pot et les blinds en grand, sur une tablette ou la télé</dd></div>
+   <div class="row"><dt>Bilan de soirée</dt><span class="dots"></span><dd>qui a gagné ou perdu combien, en euros</dd></div>
+   <div class="row"><dt>Trophées</dt><span class="dots"></span><dd>grand gagnant, plus gros pot, le plus têtu, le roc…</dd></div>
+   <div class="row"><dt>Ligue entre amis</dt><span class="dots"></span><dd>un classement qui suit ta bande d’une soirée à l’autre</dd></div>
+   <div class="row"><dt>Recave</dt><span class="dots"></span><dd>pour repartir quand on a tout perdu</dd></div>
+   <div class="row"><dt>Annuler</dt><span class="dots"></span><dd>la dernière action, pour les doigts qui glissent</dd></div>
+   <div class="row"><dt>Démo</dt><span class="dots"></span><dd>seul contre 3 robots, pour essayer</dd></div>
+  </dl>
  </div>
 </section>
 
-<section id="fonctions" aria-labelledby="t-fonctions">
+<section class="paper" aria-labelledby="t-apercu">
  <div class="wrap">
-  <h2 id="t-fonctions">Tout ce qu’il faut pour une soirée poker</h2>
-  <p class="sub">Pensé pour les parties à la maison : simple pour les débutants, complet pour les habitués.</p>
-  <div class="feats">
-   <article class="card"><div class="ico" aria-hidden="true">♠</div><h3>Synchronisé en direct</h3><p>Chaque mise apparaît aussitôt sur tous les téléphones de la table. Fini les erreurs de comptage et les jetons qui manquent.</p></article>
-   <article class="card"><div class="ico" aria-hidden="true">♥</div><h3>Miser d’un geste</h3><p>Faites glisser le jeton vers le tapis pour miser, comme si vous poussiez vos jetons au centre.</p></article>
-   <article class="card"><div class="ico" aria-hidden="true">♣</div><h3>Mode tournoi</h3><p>Les blinds montent automatiquement toutes les 10, 15, 20 ou 30 minutes, avec un minuteur visible par tous.</p></article>
-   <article class="card"><div class="ico" aria-hidden="true">♦</div><h3>Écran centre de table</h3><p>Posez une tablette ou branchez la télé : le pot, les blinds et le niveau s’affichent en grand au milieu des joueurs.</p></article>
-   <article class="card"><div class="ico" aria-hidden="true">€</div><h3>Bilan de soirée en euros</h3><p>Fixez le prix de la cave : à la fin, Jetons indique qui a gagné ou perdu combien. Les comptes se règlent entre vous.</p></article>
-   <article class="card"><div class="ico" aria-hidden="true">♛</div><h3>Trophées et ligue entre amis</h3><p>Grand gagnant, plus gros pot, roi du tapis… et un classement qui suit votre groupe d’une soirée à l’autre.</p></article>
+  <h2 id="t-apercu">À quoi ça ressemble</h2>
+  <p class="lede">Tapis vert, bois verni, un peu de doré. On voulait que ça fasse table de casino à l’ancienne, pas tableur.</p>
+  <div class="pics">
+   <figure><img src="img/accueil.webp" width="585" height="1266" loading="lazy" alt="Accueil de Jetons : rejoindre une table avec un code, créer une table, ou essayer seul contre 3 robots"><figcaption>L’accueil</figcaption></figure>
+   <figure><img src="img/partie.webp" width="585" height="1266" loading="lazy" alt="Une main en cours : pot, tapis des joueurs, blinds et boutons d’action"><figcaption>Pendant une main</figcaption></figure>
+   <figure><img src="img/menu.webp" width="585" height="1266" loading="lazy" alt="Le menu de la table : trophées, bilan en euros, ligue, mode tournoi, écran centre de table, blinds et recave"><figcaption>Le menu de la table</figcaption></figure>
   </div>
  </div>
 </section>
 
-<section aria-labelledby="t-apercu">
- <div class="wrap">
-  <h2 id="t-apercu">Aperçu de l’appli</h2>
-  <p class="sub">Un design de casino rétro : tapis vert, bois verni et dorures, lisible même tard dans la soirée.</p>
-  <div class="shots">
-   <figure><img src="img/accueil.webp" width="585" height="1266" loading="lazy" alt="Accueil de Jetons : rejoindre une table avec un code, créer une table, ou essayer seul contre 3 robots"><figcaption>Créer ou rejoindre une table</figcaption></figure>
-   <figure><img src="img/partie.webp" width="585" height="1266" loading="lazy" alt="Une main en cours : pot, tapis des joueurs, blinds et boutons d’action"><figcaption>Une main en cours</figcaption></figure>
-   <figure><img src="img/menu.webp" width="585" height="1266" loading="lazy" alt="Le menu de la table : trophées, bilan en euros, ligue, mode tournoi, écran centre de table, blinds et recave"><figcaption>Trophées, bilan, tournoi, recave</figcaption></figure>
-  </div>
+<section id="faq" class="paper" style="padding-top:20px" aria-labelledby="t-faq">
+ <div class="wrap qa">
+  <h2 id="t-faq">Questions</h2>
+   <h3>C’est gratuit ?</h3>
+   <p>Oui. Pas d’abonnement, pas de compte à créer, pas de pub.</p>
+   <h3>Il faut télécharger une appli ?</h3>
+   <p>Non, Jetons marche dans le navigateur du téléphone, iPhone comme Android. Si tu veux une icône sur ton écran d’accueil, <a href="jouer/">l’onglet Jouer</a> explique comment l’installer en trois gestes.</p>
+   <h3>Jetons distribue les cartes ?</h3>
+   <p>Non, et c’est fait exprès. On joue avec un vrai paquet. Jetons s’occupe seulement des jetons, des mises, des blinds et du pot. À l’abattage, c’est vous qui dites qui a gagné.</p>
+   <h3>On peut jouer à combien ?</h3>
+   <p>De 2 à 10 joueurs par table, chacun sur son téléphone.</p>
+   <h3>Il y a de l’argent en jeu dans l’appli ?</h3>
+   <p>Non. Jetons ne fait aucun paiement. Le bilan en euros est juste un calcul : si vous jouez avec une cave à 10 €, il te dit qui a gagné ou perdu combien, et vous réglez entre vous.</p>
+   <h3>Je peux tester tout seul ?</h3>
+   <p>Oui. Sur l’accueil de l’appli, appuie sur « Essayer seul contre 3 robots ». Les robots jouent leurs coups et tu vois comment tout fonctionne.</p>
  </div>
 </section>
 
-<section aria-labelledby="t-pourquoi">
+<section class="end felt" aria-labelledby="t-final">
  <div class="wrap">
-  <h2 id="t-pourquoi">Pourquoi des jetons virtuels ?</h2>
-  <p class="sub">Garder le plaisir des vraies cartes, sans les inconvénients de la mallette.</p>
-  <div class="why">
-   <div class="card"><h3>Avec une mallette</h3><ul><li>Il faut l’avoir sur soi et la transporter</li><li>Compter les tapis et rendre la monnaie prend du temps</li><li>Les débutants se trompent dans les mises et les blinds</li><li>Calculer les gains en fin de soirée est fastidieux</li></ul></div>
-   <div class="card"><h3>Avec Jetons</h3><ul><li>Le téléphone suffit, où que vous soyez</li><li>Pot, blinds et pots annexes calculés tout seuls</li><li>Le joueur qui doit parler est indiqué, avec le montant à suivre</li><li>Bilan en euros et trophées en un clic</li></ul></div>
-  </div>
- </div>
-</section>
-
-<section id="faq" aria-labelledby="t-faq">
- <div class="wrap">
-  <h2 id="t-faq">Questions fréquentes</h2>
-  <p class="sub">Tout savoir sur Jetons avant votre prochaine partie.</p>
-  <div class="faq">
-   <details open><summary>Comment jouer au poker entre amis sans jetons ?</summary><p>Avec Jetons, vous gardez un vrai jeu de cartes et chaque joueur remplace ses jetons par son téléphone. L’hôte crée une table, les autres la rejoignent avec un code à 4 lettres ou un QR code, et l’appli tient les tapis, les mises et le pot pour tout le monde.</p></details>
-   <details><summary>Jetons est-il gratuit ?</summary><p>Oui. Jetons s’utilise gratuitement dans le navigateur, sans inscription et sans compte.</p></details>
-   <details><summary>Faut-il télécharger une application ?</summary><p>Non. Jetons s’ouvre dans le navigateur du téléphone (iPhone ou Android) à l’adresse <a href="app/">manonsoma.github.io/jetons-poker/app</a>. Rien à installer depuis un store. Pour l’avoir comme une vraie appli, ajoutez-la à l’écran d’accueil : sur iPhone, Partager puis « Sur l’écran d’accueil » ; sur Android, « Installer l’application ».</p></details>
-   <details><summary>Est-ce que Jetons distribue les cartes ?</summary><p>Non, et c’est voulu : les vraies cartes restent sur la table. Jetons ne gère que les jetons, les mises, les blinds et le pot. Au moment de l’abattage, les joueurs désignent eux-mêmes le gagnant.</p></details>
-   <details><summary>Combien de joueurs peuvent jouer ?</summary><p>Jusqu’à 10 joueurs par table, chacun sur son téléphone. Un écran « centre de table » peut en plus afficher le pot sur une tablette ou une télé.</p></details>
-   <details><summary>Jetons gère-t-il l’argent réel ?</summary><p>Non. Jetons ne fait aucun paiement. Le bilan de fin de soirée indique seulement combien chacun a gagné ou perdu, selon le prix de la cave que vous avez choisi ; les comptes se règlent entre amis.</p></details>
-   <details><summary>Peut-on essayer Jetons tout seul ?</summary><p>Oui. Sur la page d’accueil de l’appli, le bouton « Essayer seul contre 3 robots » lance une table de démonstration où trois robots jouent leurs coups.</p></details>
-  </div>
- </div>
-</section>
-
-<section class="final" aria-labelledby="t-final">
- <div class="wrap">
-  <h2 id="t-final" class="gold" style="font-style:italic">Prêts pour la prochaine partie ?</h2>
-  <p>Jouez en ligne dans le navigateur ou installez l’appli sur votre téléphone. C’est gratuit et sans inscription.</p>
-  <div class="cta" style="justify-content:center">
-   <a class="btn" href="jouer/">Voir les façons de jouer</a>
-   <button class="btn ghost" type="button" id="partager">Partager Jetons à un ami</button>
+  <h2 id="t-final">Prochaine soirée poker ?</h2>
+  <p>Tu peux jouer direct dans le navigateur ou mettre Jetons sur ton écran d’accueil. Et si tu connais quelqu’un qui oublie toujours la mallette, envoie-lui le lien.</p>
+  <div class="act">
+   <a class="btn" href="jouer/">Jouer</a>
+   <button class="btn line" type="button" id="partager">Envoyer le lien à un ami</button>
   </div>
   <p class="small" id="partage-ok" role="status"></p>
  </div>
@@ -278,8 +271,7 @@
 <footer>
  <div class="wrap">
   <p><a href="./">Présentation</a> · <a href="jouer/">Jouer</a></p>
-  <p><strong class="gold">Jetons</strong> · jetons de poker virtuels pour jouer entre amis</p>
-  <p>Jetons est un outil de comptage pour parties privées : il n’organise aucun jeu d’argent et ne traite aucun paiement.</p>
+  <p>Jetons sert à compter les jetons pendant des parties entre amis. Il n’organise aucun jeu d’argent et ne gère aucun paiement.</p>
  </div>
 </footer>
 <script src="js/partager.js"></script>
